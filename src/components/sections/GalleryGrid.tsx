@@ -31,19 +31,20 @@ export function GalleryGrid() {
             <button
               type="button"
               onClick={() => setActive(i)}
-              className="group relative block w-full overflow-hidden bg-[#EAE1D2] text-left"
+              className="group lux-card relative block w-full overflow-hidden p-2.5 text-left"
               aria-label={`Open image: ${img.alt}`}
             >
-              <div className={img.tall ? "aspect-[3/4]" : "aspect-[4/5]"}>
+              <div className={`relative overflow-hidden bg-[#2B1A13] ${img.tall ? "aspect-[3/4]" : "aspect-[4/5]"}`}>
                 <Image
                   src={img.src}
                   alt={img.alt}
                   fill
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                  className="object-cover transition duration-700 group-hover:scale-[1.03]"
+                  className="object-cover transition duration-[900ms] ease-out group-hover:scale-[1.05]"
                 />
+                <div className="absolute inset-0 bg-espresso/0 transition duration-500 group-hover:bg-espresso/20" />
+                <div className="pointer-events-none absolute inset-3 border border-gold/25 opacity-0 transition duration-500 group-hover:opacity-100" />
               </div>
-              <div className="absolute inset-0 bg-espresso/0 transition duration-300 group-hover:bg-espresso/15" />
             </button>
           </Reveal>
         ))}

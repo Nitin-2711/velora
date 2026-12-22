@@ -59,18 +59,22 @@ export default async function MenuItemPage({ params }: Props) {
   };
 
   return (
-    <div className="bg-ivory pt-28 sm:pt-32">
+    <div className="bg-ivory">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <div className="container-shell pb-20 sm:pb-28">
-        <Link
-          href="/menu"
-          className="inline-flex items-center gap-2 text-[12px] font-semibold tracking-[0.14em] text-cocoa uppercase transition hover:text-gold"
-        >
-          <ArrowLeft size={14} /> Back to menu
-        </Link>
+      <div className="velvet border-b border-gold/20 pt-28 pb-8 sm:pt-36">
+        <div className="container-shell">
+          <Link
+            href="/menu"
+            className="inline-flex items-center gap-2 text-[12px] font-semibold tracking-[0.16em] text-gold-soft uppercase transition hover:text-ivory"
+          >
+            <ArrowLeft size={14} /> Back to menu
+          </Link>
+        </div>
+      </div>
 
-        <div className="mt-8 grid gap-10 lg:grid-cols-2 lg:gap-16">
-          <div className="relative aspect-[4/5] overflow-hidden bg-[#EAE1D2]">
+      <div className="silk container-shell py-14 pb-20 sm:py-20 sm:pb-28">
+        <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
+          <div className="photo-frame lux-frame relative aspect-[4/5]">
             <Image
               src={item.image}
               alt={item.imageAlt}
@@ -81,8 +85,11 @@ export default async function MenuItemPage({ params }: Props) {
             />
           </div>
 
-          <div className="flex flex-col justify-center py-2">
-            <p className="eyebrow">{getCategoryLabel(item.category)}</p>
+          <div className="cream-panel flex flex-col justify-center border border-gold/30 p-7 sm:p-10">
+            <div className="flex items-center gap-3">
+              <span className="h-px w-8 bg-gold" />
+              <p className="eyebrow">{getCategoryLabel(item.category)}</p>
+            </div>
             <h1 className="mt-4 font-display text-[clamp(2.2rem,5vw,4rem)] leading-[0.95] tracking-[-0.02em] text-espresso">
               {item.name}
             </h1>
@@ -167,12 +174,14 @@ export default async function MenuItemPage({ params }: Props) {
             <div className="mt-10 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
               {related.map((r) => (
                 <Link key={r.id} href={`/menu/${r.slug}`} className="group block">
-                  <div className="relative aspect-[4/5] overflow-hidden bg-[#EAE1D2]">
-                    <Image src={r.image} alt={r.imageAlt} fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" className="object-cover transition duration-700 group-hover:scale-[1.03]" />
+                  <div className="lux-card overflow-hidden p-2.5">
+                    <div className="relative aspect-[4/5] overflow-hidden bg-[#2B1A13]">
+                      <Image src={r.image} alt={r.imageAlt} fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" className="object-cover transition duration-[900ms] ease-out group-hover:scale-[1.05]" />
+                    </div>
                   </div>
                   <div className="mt-4 flex items-start justify-between gap-3">
                     <h3 className="font-display text-2xl text-espresso group-hover:text-cocoa transition">{r.name}</h3>
-                    {r.price && <span className="mt-1 text-sm text-espresso/70">{formatINR(r.price)}</span>}
+                    {r.price && <span className="mt-1 font-display text-lg text-cocoa">{formatINR(r.price)}</span>}
                   </div>
                 </Link>
               ))}

@@ -3,6 +3,7 @@ import Image from "next/image";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/motion/Reveal";
 import { Button } from "@/components/ui/Button";
+import { PageHero } from "@/components/ui/PageHero";
 import { siteConfig } from "@/config/site";
 
 export const metadata: Metadata = {
@@ -14,22 +15,16 @@ export const metadata: Metadata = {
 
 export default function ExperiencePage() {
   return (
-    <div className="bg-ivory pt-28 sm:pt-32">
-      <section className="container-shell pb-14 sm:pb-20">
-        <p className="eyebrow mb-4">Our story</p>
-        <h1 className="max-w-4xl font-display text-[clamp(2.6rem,6vw,5rem)] leading-[0.92] tracking-[-0.02em] text-espresso">
-          Made for moments that{" "}
-          <span className="text-cocoa italic">taste like joy.</span>
-        </h1>
-        <p className="mt-6 max-w-2xl text-base leading-8 text-espresso/72">
-          Velora by The Mark Chocolataria is Bareilly&rsquo;s place for rich chocolate,
-          beautiful desserts, and the kind of evenings that deserve something a little indulgent.
-        </p>
-      </section>
+    <div className="bg-ivory">
+      <PageHero
+        eyebrow="Our story"
+        title={<>Made for moments that <span className="italic text-gold-soft">taste like joy.</span></>}
+        description="Velora by The Mark Chocolataria is Bareilly’s place for rich chocolate, beautiful desserts, and the kind of evenings that deserve something a little indulgent."
+      />
 
-      <section className="container-shell pb-16">
+      <section className="container-shell pb-16 pt-14">
         <Reveal>
-          <div className="relative aspect-[16/9] overflow-hidden bg-[#EAE1D2] sm:aspect-[21/9]">
+          <div className="photo-frame relative aspect-[16/9] sm:aspect-[21/9]">
             <Image
               src="https://images.unsplash.com/photo-1511920170033-f8396924c348?q=80&w=1800&auto=format&fit=crop"
               alt="Warm café atmosphere with coffee"

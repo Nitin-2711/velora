@@ -5,6 +5,7 @@ import { siteConfig } from "@/config/site";
 import { MapEmbed } from "@/components/ui/MapEmbed";
 import { OpenStatusDark } from "@/components/ui/OpenStatusDark";
 import { Reveal } from "@/components/motion/Reveal";
+import { PageHero } from "@/components/ui/PageHero";
 
 export const metadata: Metadata = {
   title: "Visit Us",
@@ -15,22 +16,17 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <div className="bg-ivory pt-28 sm:pt-32">
-      <section className="container-shell pb-10 sm:pb-14">
-        <p className="eyebrow mb-4">Visit Velora</p>
-        <h1 className="max-w-4xl font-display text-[clamp(2.6rem,6vw,5rem)] leading-[0.92] tracking-[-0.02em] text-espresso">
-          Come by for{" "}
-          <span className="text-cocoa italic">something sweet.</span>
-        </h1>
-        <p className="mt-6 max-w-2xl text-base leading-8 text-espresso/72">
-          We&rsquo;re in Model Town, Bareilly — ready when the chocolate craving hits.
-        </p>
-      </section>
+    <div className="bg-ivory">
+      <PageHero
+        eyebrow="Visit Velora"
+        title={<>Come by for <span className="italic text-gold-soft">something sweet.</span></>}
+        description="We’re in Model Town, Bareilly — ready when the chocolate craving hits."
+      />
 
-      <section className="container-shell pb-20 sm:pb-28">
+      <section className="silk container-shell py-14 pb-20 sm:py-20 sm:pb-28">
         <div className="grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <Reveal className="border border-espresso/10 bg-soft-white p-7 sm:p-10">
+            <Reveal className="cream-panel border border-gold/30 p-7 sm:p-10">
               <div className="space-y-7">
                 <div className="flex gap-4">
                   <MapPin className="mt-1 h-5 w-5 shrink-0 text-gold" />

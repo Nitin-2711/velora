@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { siteConfig } from "@/config/site";
 import { Button } from "@/components/ui/Button";
+import { PageHero } from "@/components/ui/PageHero";
 
 export const metadata: Metadata = {
   title: "Offers",
@@ -14,19 +15,15 @@ const activeOffers: { title: string; description: string; note: string }[] = [
 
 export default function OffersPage() {
   return (
-    <div className="bg-ivory pt-28 sm:pt-32">
-      <section className="container-shell pb-20 sm:pb-28">
-        <p className="eyebrow mb-4">Offers</p>
-        <h1 className="max-w-4xl font-display text-[clamp(2.6rem,6vw,5rem)] leading-[0.92] tracking-[-0.02em] text-espresso">
-          A little extra,{" "}
-          <span className="text-cocoa italic">on us.</span>
-        </h1>
-        <p className="mt-6 max-w-2xl text-base leading-8 text-espresso/72">
-          When we have something special to share, you&rsquo;ll find it here. For the latest updates, follow us on Instagram.
-        </p>
-
+    <div className="bg-ivory">
+      <PageHero
+        eyebrow="Offers"
+        title={<>A little extra, <span className="italic text-gold-soft">on us.</span></>}
+        description="When we have something special to share, you’ll find it here. For the latest updates, follow us on Instagram."
+      />
+      <section className="silk container-shell py-14 pb-20 sm:py-20 sm:pb-28">
         {activeOffers.length === 0 ? (
-          <div className="mt-14 border border-espresso/10 bg-soft-white p-8 sm:p-12">
+          <div className="cream-panel border border-gold/30 p-8 sm:p-12">
             <p className="font-display text-3xl text-espresso">No active offers right now.</p>
             <p className="mt-4 max-w-xl text-sm leading-7 text-espresso/68">
               We only publish verified offers here. Check back soon, or follow{" "}

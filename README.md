@@ -29,6 +29,10 @@ Open http://localhost:3000.
 | `npm run test:e2e` | Playwright end-to-end tests (mobile + desktop) |
 | `npm run format` | Prettier |
 
+## Design & motion
+
+The visual direction is a dark-chocolate-and-champagne luxury atelier: obsidian/espresso and warm ivory surfaces, champagne-gold hairlines and frames, editorial serif display typography, and layered photography. Motion is CSS-driven (`src/app/globals.css`, `src/components/motion/RevealController.tsx`) with a single IntersectionObserver and reduced-motion support, so no animation library is loaded on the critical path. `motion` remains installed for future interactive enhancements.
+
 ## Architecture
 
 - `src/config/site.ts` — single source of truth for business name, address, phone, hours, social, maps, and ordering links.
