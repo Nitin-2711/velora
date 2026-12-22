@@ -207,15 +207,93 @@
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(6px); }
 }
+@keyframes rule-draw {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes diamond-pulse {
+  0%, 100% { opacity: 0.6; transform: rotate(45deg) scale(0.9); }
+  50% { opacity: 1; transform: rotate(45deg) scale(1.15); }
+}
+@keyframes spotlight-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes sheen-sweep {
+  from { transform: translateX(-130%) skewX(-20deg); }
+  to { transform: translateX(230%) skewX(-20deg); }
+}
+
+#hero {
+  --hero-mx: 72%;
+  --hero-my: 38%;
+  --hero-scroll: 0px;
+}
+
+.hero-parallax {
+  transform: translate3d(0, calc(var(--hero-scroll, 0px) * 0.2), 0);
+  will-change: transform;
+}
 
 .hero-media {
   animation: hero-zoom 2.8s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 .hero-glow {
   background:
-    radial-gradient(ellipse 42% 36% at 72% 38%, rgba(196, 160, 100, 0.16), transparent 72%),
+    radial-gradient(ellipse 38% 34% at var(--hero-mx) var(--hero-my), rgba(196, 160, 100, 0.2), transparent 72%),
     radial-gradient(ellipse 55% 45% at 18% 75%, rgba(122, 61, 39, 0.18), transparent 70%);
   pointer-events: none;
+}
+.hero-rule {
+  transform-origin: left;
+  animation: rule-draw 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.5s both;
+}
+.hero-diamond {
+  animation: diamond-pulse 3.6s ease-in-out infinite;
+}
+.spotlight-progress {
+  animation: spotlight-progress 5.5s linear both;
+}
+
+.hero-card-tilt {
+  transform: perspective(1100px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) translate3d(0, calc(var(--hero-scroll, 0px) * -0.05), 0);
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  transform-style: preserve-3d;
+}
+.hero-sheen {
+  position: relative;
+  overflow: hidden;
+}
+.hero-sheen::after {
+  content: "";
+  position: absolute;
+  inset: -20% auto -20% 0;
+  width: 38%;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(243, 226, 196, 0.16), transparent);
+  opacity: 0;
+}
+.hero-card-tilt:hover .hero-sheen::after {
+  opacity: 1;
+  animation: sheen-sweep 1.1s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.btn-sheen {
+  position: relative;
+  overflow: hidden;
+}
+.btn-sheen::after {
+  content: "";
+  position: absolute;
+  inset: -20% auto -20% 0;
+  width: 40%;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(255, 252, 247, 0.55), transparent);
+  transform: translateX(-130%) skewX(-20deg);
+  transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.btn-sheen:hover::after {
+  transform: translateX(280%) skewX(-20deg);
 }
 .hero-rise {
   animation: hero-rise 1s cubic-bezier(0.16, 1, 0.3, 1) both;
@@ -305,6 +383,8 @@
   }
   .reveal { opacity: 1 !important; transform: none !important; }
   .hero-rise, .hero-mask, .hero-fade, .hero-media, .card-soft-in { opacity: 1 !important; transform: none !important; clip-path: none !important; }
+  .hero-parallax, .hero-card-tilt { transform: none !important; }
+  .hero-rule, .hero-diamond, .spotlight-progress, .btn-sheen::after, .hero-sheen::after { animation: none !important; }
 }
 
 @media print {

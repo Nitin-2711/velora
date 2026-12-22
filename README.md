@@ -33,6 +33,8 @@ Open http://localhost:3000.
 
 The visual direction is a dark-chocolate-and-champagne luxury atelier: obsidian/espresso and warm ivory surfaces, champagne-gold hairlines and frames, editorial serif display typography, and layered photography. Motion is CSS-driven (`src/app/globals.css`, `src/components/motion/RevealController.tsx`) with a single IntersectionObserver and reduced-motion support, so no animation library is loaded on the critical path. `motion` remains installed for future interactive enhancements.
 
+The hero adds lightweight interactive polish via `src/components/motion/HeroMotion.tsx` (rAF-throttled scroll parallax and cursor-following gold glow) and `src/components/sections/HeroSpotlight.tsx` (auto-cycling, keyboard-accessible editorial spotlight with 3D tilt and sheen). Root `loading.tsx` is intentionally absent: a root Suspense boundary made the footer paint before the streamed page content, causing CLS ~0.3–0.4. All routes are prerendered, so transitions are instant without a root fallback.
+
 ## Architecture
 
 - `src/config/site.ts` — single source of truth for business name, address, phone, hours, social, maps, and ordering links.
