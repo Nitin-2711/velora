@@ -9,6 +9,37 @@ test("homepage loads and key sections render", async ({ page }) => {
   await expect(page.getByText("Bareilly, your cravings have an address.")).toBeVisible();
 });
 
+test("hero frame and quick actions never overlap content", async ({ page }) => {
+  await page.goto("/");
+  await page.waitForTimeout(500);
+
+  const overlaps = await page.evaluate(() => {
+    const rect = (el: Element | null | undefined) => el?.getBoundingClientRect();
+    const hits = (a: DOMRect | undefined, b: DOMRect | undefined) =>
+      !!a && !!b && a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
+
+    const hero = document.querySelector("#hero");
+    const frame = hero?.querySelector(".border.border-gold\\/25");
+    const header = document.querySelector("header");
+    const bar = document.querySelector('[aria-label="Quick actions"]');
+    const cta = [...(hero?.querySelectorAll("a") ?? [])].find((a) => a.textContent?.includes("Explore Our Menu"));
+    const addr = [...(hero?.querySelectorAll("p") ?? [])].find((p) => p.textContent?.includes("Near Sabji Mandi"));
+    const stripLast = [...(hero?.querySelectorAll(".grid.grid-cols-2 > div") ?? [])].at(-1);
+    const discover = hero?.querySelector('a[aria-label="Scroll to content"]');
+    const strip = hero?.querySelector(":scope > div.hero-fade.relative.z-10.border-t");
+
+    const issues: string[] = [];
+    if (hits(rect(header), rect(frame))) issues.push("header/frame");
+    if (hits(rect(cta), rect(bar))) issues.push("cta/mobile-bar");
+    if (hits(rect(addr), rect(bar))) issues.push("address/mobile-bar");
+    if (hits(rect(stripLast), rect(bar))) issues.push("strip/mobile-bar");
+    if (hits(rect(discover), rect(strip))) issues.push("discover/strip");
+    return issues;
+  });
+
+  expect(overlaps).toEqual([]);
+});
+
 test("menu page filters items", async ({ page }) => {
   await page.goto("/menu");
   await expect(page.getByRole("heading", { name: /something sweet/i })).toBeVisible();

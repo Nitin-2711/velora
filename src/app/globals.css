@@ -183,6 +183,10 @@
   from { transform: scale(1.08); }
   to { transform: scale(1); }
 }
+@keyframes hero-kenburns {
+  from { transform: scale(1.06); }
+  to { transform: scale(1); }
+}
 @keyframes hero-rise {
   from { opacity: 0; transform: translate3d(0, 26px, 0); }
   to { opacity: 1; transform: none; }
@@ -237,6 +241,16 @@
 
 .hero-media {
   animation: hero-zoom 2.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.hero-slide {
+  opacity: 0;
+  transform: scale(1.04);
+  transition: opacity 1.6s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+.hero-slide.is-active {
+  opacity: 1;
+  animation: hero-kenburns 7.5s ease-out both;
 }
 .hero-glow {
   background:
@@ -384,6 +398,8 @@
   .reveal { opacity: 1 !important; transform: none !important; }
   .hero-rise, .hero-mask, .hero-fade, .hero-media, .card-soft-in { opacity: 1 !important; transform: none !important; clip-path: none !important; }
   .hero-parallax, .hero-card-tilt { transform: none !important; }
+  .hero-slide { opacity: 0 !important; transform: none !important; animation: none !important; }
+  .hero-slide.is-active { opacity: 1 !important; }
   .hero-rule, .hero-diamond, .spotlight-progress, .btn-sheen::after, .hero-sheen::after { animation: none !important; }
 }
 

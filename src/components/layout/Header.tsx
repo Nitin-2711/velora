@@ -63,8 +63,8 @@ export function Header() {
           <Image
             src="/images/brand/logo.svg"
             alt="Velora by The Mark Chocolataria"
-            width={170}
-            height={40}
+            width={320}
+            height={72}
             priority
             className="h-9 w-auto brightness-0 invert transition duration-500"
           />

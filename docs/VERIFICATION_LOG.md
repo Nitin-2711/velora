@@ -18,6 +18,10 @@ Date: 2026-05-01 (research pass)
 
 Instagram profile bio: "7 Days Open, Bareilly's Most loved Dessert Spot. Estd 2019. 📍Rampur Garden (5-12)". Note the address discrepancy with 74-A Model Town; owner confirmation is required.
 
+## Browser-extension hydration warning
+
+The local browser had an extension (`chrome-extension://kiilhncajadbgbmdbdcopdpnmdhlbdle`) injecting `crxlauncher` and `crxlauncher-bridged` attributes onto `<html>` before React hydrated, producing a hydration mismatch warning that blamed `RootLayout`. `suppressHydrationWarning` is set on `<html>` in `src/app/layout.tsx` so third-party attribute injection does not break hydration. Verified with simulated extension attributes on `/`, `/menu`, `/menu/[slug]`, and `/contact` in both dev and production: 0 console errors/warnings.
+
 ## Deliberately excluded / pending confirmation
 
 - Dine-in prices (delivery prices are labelled as such).

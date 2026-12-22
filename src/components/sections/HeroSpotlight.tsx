@@ -88,6 +88,7 @@ export function HeroSpotlight() {
                 src={s.src}
                 alt={s.alt}
                 fill
+                loading="eager"
                 sizes="(max-width: 1280px) 35vw, 26vw"
                 className="object-cover"
               />

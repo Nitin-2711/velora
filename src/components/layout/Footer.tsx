@@ -21,8 +21,8 @@ export function Footer() {
           <Image
             src="/images/brand/logo.svg"
             alt="Velora by The Mark Chocolataria"
-            width={180}
-            height={42}
+            width={320}
+            height={72}
             className="h-10 w-auto brightness-0 invert"
           />
           <p className="mt-6 max-w-xs text-sm leading-7 text-ivory/72">
