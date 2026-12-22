@@ -14,7 +14,8 @@ const nav = [
 
 export function Footer() {
   return (
-    <footer className="bg-espresso text-ivory">
+    <footer className="bg-obsidian text-ivory">
+      <div className="gold-hairline" />
       <div className="container-shell grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-4 lg:gap-8 lg:py-20">
         <div className="lg:pr-6">
           <Image

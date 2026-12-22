@@ -52,10 +52,10 @@ export function Header() {
   return (
     <header
       className={cn(
-        "fixed inset-x-0 top-0 z-50 transition-all duration-300",
+        "fixed inset-x-0 top-0 z-50 transition-all duration-500 ease-out",
         solid
-          ? "bg-ivory/95 shadow-[0_1px_0_rgba(33,20,15,0.08)] backdrop-blur-md"
-          : "bg-transparent"
+          ? "border-b border-gold/20 bg-obsidian/92 shadow-[0_12px_40px_-28px_rgba(0,0,0,0.9)] backdrop-blur-xl"
+          : "border-b border-transparent bg-transparent"
       )}
     >
       <nav className="container-shell flex h-20 items-center justify-between gap-4" aria-label="Primary">
@@ -66,7 +66,7 @@ export function Header() {
             width={170}
             height={40}
             priority
-            className={cn("h-9 w-auto transition duration-300", !solid && "brightness-0 invert")}
+            className="h-9 w-auto brightness-0 invert transition duration-500"
           />
         </Link>
 
@@ -78,14 +78,14 @@ export function Header() {
                 key={link.href}
                 href={link.href}
                 className={cn(
-                  "group relative py-2 text-[13px] font-medium tracking-[0.14em] uppercase transition-colors",
-                  solid ? "text-espresso/80 hover:text-espresso" : "text-ivory/85 hover:text-ivory"
+                  "group relative py-2 text-[13px] font-medium tracking-[0.14em] text-ivory/85 uppercase transition-colors hover:text-gold-soft",
+                  active && "text-gold-soft"
                 )}
               >
                 {link.label}
                 <span
                   className={cn(
-                    "absolute bottom-0 left-0 h-px bg-gold transition-all duration-300",
+                    "absolute bottom-0 left-0 h-px bg-gold transition-all duration-500 ease-out",
                     active ? "w-full" : "w-0 group-hover:w-full"
                   )}
                 />
@@ -97,12 +97,7 @@ export function Header() {
             data-track="order_online_click"
             target="_blank"
             rel="noopener noreferrer"
-            className={cn(
-              "inline-flex items-center border px-5 py-2.5 text-[12px] font-semibold tracking-[0.16em] uppercase transition-all duration-300",
-              solid
-                ? "border-espresso text-espresso hover:bg-espresso hover:text-ivory"
-                : "border-ivory/50 text-ivory hover:bg-ivory hover:text-espresso"
-            )}
+            className="inline-flex items-center border border-gold/60 bg-gold/10 px-5 py-2.5 text-[12px] font-semibold tracking-[0.16em] text-gold-soft uppercase transition-all duration-500 hover:border-gold hover:bg-gold hover:text-espresso"
           >
             Order Online
           </a>
@@ -110,10 +105,7 @@ export function Header() {
 
         <button
           type="button"
-          className={cn(
-            "relative z-10 inline-flex h-11 w-11 items-center justify-center md:hidden",
-            solid ? "text-espresso" : "text-ivory"
-          )}
+          className="relative z-10 inline-flex h-11 w-11 items-center justify-center text-ivory transition hover:text-gold md:hidden"
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
           aria-controls="mobile-nav"
@@ -126,8 +118,8 @@ export function Header() {
       <div
         id="mobile-nav"
         className={cn(
-          "overflow-hidden border-t border-espresso/10 bg-ivory transition-all duration-300 md:hidden",
-          open ? "max-h-[32rem]" : "max-h-0 border-transparent"
+          "overflow-hidden border-t border-gold/15 bg-obsidian/98 transition-all duration-500 ease-out md:hidden",
+          open ? "max-h-[34rem] border-gold/20" : "max-h-0 border-transparent"
         )}
       >
         <div className="container-shell flex flex-col gap-1 py-6">
@@ -137,9 +129,10 @@ export function Header() {
               <Link
                 key={link.href}
                 href={link.href}
+                onClick={() => setOpen(false)}
                 className={cn(
-                  "py-3 text-[13px] font-medium tracking-[0.16em] uppercase",
-                  active ? "text-gold" : "text-espresso/80"
+                  "border-b border-gold/10 py-3.5 text-[13px] font-medium tracking-[0.16em] uppercase",
+                  active ? "text-gold-soft" : "text-ivory/85"
                 )}
               >
                 {link.label}
@@ -151,7 +144,7 @@ export function Header() {
             data-track="order_online_click"
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-4 inline-flex items-center justify-center border border-espresso bg-espresso px-5 py-3.5 text-[12px] font-semibold tracking-[0.16em] uppercase text-ivory"
+            className="mt-5 inline-flex items-center justify-center bg-gold px-5 py-3.5 text-[12px] font-semibold tracking-[0.16em] text-espresso uppercase"
           >
             Order Online
           </a>

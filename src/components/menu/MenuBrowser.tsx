@@ -81,7 +81,7 @@ export function MenuBrowser() {
 
   return (
     <div>
-      <div className="border border-espresso/10 bg-soft-white p-4 sm:p-6">
+      <div className="cream-panel border border-gold/30 p-4 sm:p-6">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center">
           <label className="relative block flex-1">
             <Search size={18} className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-espresso/40" />
@@ -142,7 +142,7 @@ export function MenuBrowser() {
         <button
           type="button"
           onClick={() => { setCategory(ALL); syncUrl({ category: ALL }); }}
-          className={`min-h-[42px] border px-4 py-2 text-[11px] font-semibold tracking-[0.14em] uppercase transition ${category === ALL ? "border-espresso bg-espresso text-ivory" : "border-espresso/15 text-espresso/70 hover:border-espresso/35"}`}
+          className={`min-h-[44px] border px-5 py-2 text-[11px] font-semibold tracking-[0.16em] uppercase transition-all duration-500 ${category === ALL ? "border-espresso bg-espresso text-ivory shadow-[0_14px_32px_-22px_rgba(26,15,11,0.8)]" : "border-espresso/15 bg-soft-white/60 text-espresso/72 hover:border-gold hover:text-cocoa"}`}
         >
           All
         </button>
@@ -151,7 +151,7 @@ export function MenuBrowser() {
             key={c.slug}
             type="button"
             onClick={() => { setCategory(c.slug); syncUrl({ category: c.slug }); }}
-            className={`min-h-[42px] border px-4 py-2 text-[11px] font-semibold tracking-[0.14em] uppercase transition ${category === c.slug ? "border-espresso bg-espresso text-ivory" : "border-espresso/15 text-espresso/70 hover:border-espresso/35"}`}
+            className={`min-h-[44px] border px-5 py-2 text-[11px] font-semibold tracking-[0.16em] uppercase transition-all duration-500 ${category === c.slug ? "border-espresso bg-espresso text-ivory shadow-[0_14px_32px_-22px_rgba(26,15,11,0.8)]" : "border-espresso/15 bg-soft-white/60 text-espresso/72 hover:border-gold hover:text-cocoa"}`}
           >
             {c.label}
           </button>
@@ -175,24 +175,27 @@ export function MenuBrowser() {
         <div className="mt-8 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {filtered.map((item) => (
             <Link key={item.id} href={`/menu/${item.slug}`} className="group block">
-              <div className="relative aspect-[4/5] overflow-hidden bg-[#EAE1D2]">
-                <Image
-                  src={item.image}
-                  alt={item.imageAlt}
-                  fill
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, (max-width: 1280px) 33vw, 25vw"
-                  className="object-cover transition duration-700 ease-out group-hover:scale-[1.03]"
-                />
-                {item.featured && (
-                  <span className="absolute top-4 left-4 bg-ivory/92 px-3 py-1.5 text-[10px] font-semibold tracking-[0.16em] text-cocoa uppercase">Signature</span>
-                )}
+              <div className="lux-card overflow-hidden p-2.5">
+                <div className="relative aspect-[4/5] overflow-hidden bg-[#2B1A13]">
+                  <Image
+                    src={item.image}
+                    alt={item.imageAlt}
+                    fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, (max-width: 1280px) 33vw, 25vw"
+                    className="object-cover transition duration-[900ms] ease-out group-hover:scale-[1.05]"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-espresso/40 via-transparent to-transparent" />
+                  {item.featured && (
+                    <span className="absolute top-4 left-4 border border-gold/50 bg-obsidian/80 px-3 py-1.5 text-[10px] font-semibold tracking-[0.18em] text-gold-soft uppercase backdrop-blur-sm">Signature</span>
+                  )}
+                </div>
               </div>
               <div className="mt-4">
                 <div className="flex items-start justify-between gap-3">
-                  <p className="text-[10px] font-semibold tracking-[0.18em] text-cocoa/65 uppercase">
+                  <p className="text-[10px] font-semibold tracking-[0.18em] text-cocoa/70 uppercase">
                     {categories.find((c) => c.slug === item.category)?.label}
                   </p>
-                  {item.price ? <span className="text-sm font-medium text-espresso">{formatINR(item.price)}</span> : <span className="text-xs text-espresso/45">Price on request</span>}
+                  {item.price ? <span className="font-display text-lg text-cocoa">{formatINR(item.price)}</span> : <span className="text-xs text-espresso/45">Price on request</span>}
                 </div>
                 <h2 className="mt-2 font-display text-[1.45rem] leading-tight text-espresso transition group-hover:text-cocoa">{item.name}</h2>
                 <p className="mt-2 text-sm leading-6 text-espresso/62 line-clamp-2">{item.description}</p>

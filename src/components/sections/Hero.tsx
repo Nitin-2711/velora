@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import Image from "next/image";
 import { ArrowDown } from "lucide-react";
 import { siteConfig } from "@/config/site";
@@ -30,7 +31,7 @@ export function Hero() {
         <div className="max-w-3xl">
           <p
             className="hero-rise mb-7 flex items-center gap-4 text-[11px] font-semibold tracking-[0.32em] text-gold-soft uppercase"
-            style={{ "--enter-delay": "120ms" } as React.CSSProperties}
+            style={{ "--enter-delay": "120ms" } as CSSProperties}
           >
             <span className="h-px w-12 bg-gold" />
             Bareilly&rsquo;s chocolate atelier
@@ -39,14 +40,14 @@ export function Hero() {
           <div className="overflow-hidden pb-2">
             <p
               className="hero-mask font-display text-[clamp(3.1rem,8vw,7.6rem)] leading-[0.84] tracking-[-0.035em] text-ivory"
-              style={{ "--enter-delay": "160ms" } as React.CSSProperties}
+              style={{ "--enter-delay": "160ms" } as CSSProperties}
             >
               VELORA
             </p>
           </div>
           <p
             className="hero-rise mt-3 flex items-center gap-4 text-[11px] font-medium tracking-[0.42em] text-gold uppercase sm:text-xs"
-            style={{ "--enter-delay": "420ms" } as React.CSSProperties}
+            style={{ "--enter-delay": "420ms" } as CSSProperties}
           >
             <span className="h-px w-8 bg-gold/60" />
             By The Mark Chocolataria
@@ -57,7 +58,7 @@ export function Hero() {
           <div className="mt-9 overflow-hidden pb-2">
             <h1
               className="hero-mask max-w-2xl font-display text-[clamp(2.2rem,5.4vw,4.7rem)] leading-[0.98] tracking-[-0.02em] text-ivory"
-              style={{ "--enter-delay": "300ms" } as React.CSSProperties}
+              style={{ "--enter-delay": "300ms" } as CSSProperties}
             >
               Life tastes{" "}
               <span className="italic text-gold-soft">better here.</span>
@@ -66,7 +67,7 @@ export function Hero() {
 
           <p
             className="hero-rise mt-6 max-w-xl text-base leading-8 text-ivory/80 sm:text-lg"
-            style={{ "--enter-delay": "560ms" } as React.CSSProperties}
+            style={{ "--enter-delay": "560ms" } as CSSProperties}
           >
             {siteConfig.subheadline} Chocolate cravings, sweet conversations, and
             little moments worth celebrating.
@@ -74,7 +75,7 @@ export function Hero() {
 
           <div
             className="hero-rise mt-10 flex flex-wrap items-center gap-4"
-            style={{ "--enter-delay": "700ms" } as React.CSSProperties}
+            style={{ "--enter-delay": "700ms" } as CSSProperties}
           >
             <Button href="/menu" variant="gold">
               Explore Our Menu
@@ -93,7 +94,7 @@ export function Hero() {
         {/* Luxury visit plaque */}
         <div
           className="hero-fade hidden flex-col items-end gap-6 self-end pb-2 lg:flex"
-          style={{ "--enter-delay": "860ms" } as React.CSSProperties}
+          style={{ "--enter-delay": "860ms" } as CSSProperties}
         >
           <div className="w-full max-w-xs border border-gold/35 bg-espresso/55 p-7 backdrop-blur-md">
             <p className="text-[10px] font-semibold tracking-[0.3em] text-gold uppercase">Find us</p>
@@ -114,7 +115,7 @@ export function Hero() {
       <a
         href="#signature"
         className="hero-fade absolute bottom-7 left-1/2 z-10 hidden -translate-x-1/2 flex-col items-center gap-3 text-gold-soft/70 transition hover:text-gold-soft md:flex"
-        style={{ "--enter-delay": "1100ms" } as React.CSSProperties}
+        style={{ "--enter-delay": "1100ms" } as CSSProperties}
         aria-label="Scroll to content"
       >
         <span className="text-[10px] tracking-[0.32em] uppercase">Discover</span>
