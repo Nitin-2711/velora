@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1500" role="img" aria-label="Biscoff Brownie placeholder image">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#5A3424"/>
+      <stop offset="100%" stop-color="#1A120E"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="42%" r="45%">
+      <stop offset="0%" stop-color="#D4B07A" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#D4B07A" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="1500" fill="url(#g)"/>
+  <rect width="1200" height="1500" fill="url(#glow)"/>
+  <ellipse cx="600" cy="720" rx="320" ry="180" fill="none" stroke="#D4B07A" stroke-opacity="0.25" stroke-width="1.5"/>
+  <ellipse cx="600" cy="720" rx="260" ry="140" fill="none" stroke="#D4B07A" stroke-opacity="0.18" stroke-width="1"/>
+  <circle cx="600" cy="700" r="90" fill="#D4B07A" fill-opacity="0.08" stroke="#D4B07A" stroke-opacity="0.35" stroke-width="1"/>
+  <text x="600" y="690" font-family="Georgia,serif" font-size="34" fill="#F8F1E5" text-anchor="middle" letter-spacing="6">VELORA</text>
+  <text x="600" y="730" font-family="Arial,sans-serif" font-size="13" fill="#D8CBB8" text-anchor="middle" letter-spacing="6">BY THE MARK CHOCOLATARIA</text>
+  <line x1="420" y1="820" x2="780" y2="820" stroke="#D4B07A" stroke-opacity="0.4" stroke-width="1"/>
+  <text x="600" y="870" font-family="Georgia,serif" font-size="52" fill="#F8F1E5" text-anchor="middle">Biscoff Brownie</text>
+  <text x="600" y="920" font-family="Arial,sans-serif" font-size="16" fill="#C9BCA8" text-anchor="middle" letter-spacing="4">PHOTO PLACEHOLDER</text>
+  <text x="600" y="1420" font-family="Arial,sans-serif" font-size="14" fill="#A89B8C" text-anchor="middle" letter-spacing="3">REPLACE WITH AUTHENTIC VELORA PHOTOGRAPH</text>
+</svg>

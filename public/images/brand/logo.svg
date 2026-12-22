@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 72" role="img" aria-label="Velora">
+  <defs>
+    <style>
+      .word { font-family: Georgia, 'Times New Roman', serif; font-size: 44px; letter-spacing: 10px; fill: #21140F; }
+      .tag { font-family: Arial, Helvetica, sans-serif; font-size: 8px; letter-spacing: 5px; fill: #683B2B; }
+    </style>
+  </defs>
+  <text class="word" x="160" y="40" text-anchor="middle">VELORA</text>
+  <line x1="70" y1="52" x2="130" y2="52" stroke="#B68A50" stroke-width="0.6"/>
+  <text class="tag" x="160" y="58" text-anchor="middle">BY THE MARK CHOCOLATARIA</text>
+  <line x1="190" y1="52" x2="250" y2="52" stroke="#B68A50" stroke-width="0.6"/>
+</svg>
