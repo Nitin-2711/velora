@@ -73,9 +73,9 @@ export function HeroSpotlight() {
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
     >
-      <div className="pointer-events-none absolute -top-5 -right-5 h-32 w-32 border-t border-r border-gold/40" />
-      <div className="hero-sheen relative border border-gold/40 bg-espresso/55 p-3 backdrop-blur-md">
-        <div className="relative aspect-[3/4] overflow-hidden bg-[#2B1A13]">
+      <div className="pointer-events-none absolute -inset-5 -z-10 rounded-[3rem] bg-gold/10 blur-3xl" />
+      <div className="hero-sheen glass-dark relative overflow-hidden rounded-[2rem] p-2.5">
+        <div className="relative aspect-[3/4] overflow-hidden rounded-[1.5rem] bg-[#2B1A13]">
           {slides.map((s, i) => (
             <div
               key={s.src}
@@ -95,35 +95,35 @@ export function HeroSpotlight() {
             </div>
           ))}
           <div className="absolute inset-0 bg-gradient-to-t from-obsidian/95 via-obsidian/10 to-transparent" />
-          <div className="pointer-events-none absolute inset-3 border border-gold/35" />
+          <div className="pointer-events-none absolute inset-3 rounded-[1.15rem] border border-gold/30" />
 
           {/* Gold monogram seal */}
-          <div className="absolute top-6 left-6 flex h-16 w-16 flex-col items-center justify-center rounded-full border border-gold/70 bg-obsidian/75 backdrop-blur-sm">
+          <div className="absolute top-5 left-5 flex h-16 w-16 flex-col items-center justify-center rounded-full border border-gold/55 bg-obsidian/55 shadow-[inset_0_1px_0_rgba(255,255,255,0.16),0_10px_24px_-14px_rgba(0,0,0,0.7)] backdrop-blur-xl">
             <span className="font-display text-2xl leading-none text-gold-soft">V</span>
             <span className="mt-0.5 text-[7px] tracking-[0.2em] text-gold uppercase">{siteConfig.established}</span>
           </div>
 
           {/* Slide controls */}
-          <div className="absolute top-6 right-6 flex items-center gap-1.5">
+          <div className="absolute top-5 right-5 z-10 flex items-center gap-2">
             <button
               type="button"
               onClick={() => go(active - 1)}
               aria-label="Previous highlight"
-              className="flex h-9 w-9 items-center justify-center border border-gold/35 bg-obsidian/65 text-gold-soft backdrop-blur-sm transition hover:border-gold hover:bg-gold hover:text-espresso"
+              className="ios-round-btn h-10 w-10"
             >
-              <ChevronLeft size={15} />
+              <ChevronLeft size={17} />
             </button>
             <button
               type="button"
               onClick={() => go(active + 1)}
               aria-label="Next highlight"
-              className="flex h-9 w-9 items-center justify-center border border-gold/35 bg-obsidian/65 text-gold-soft backdrop-blur-sm transition hover:border-gold hover:bg-gold hover:text-espresso"
+              className="ios-round-btn h-10 w-10"
             >
-              <ChevronRight size={15} />
+              <ChevronRight size={17} />
             </button>
           </div>
 
-          <div className="absolute inset-x-0 bottom-0 p-6">
+          <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6">
             <p key={`${active}-e`} className="card-soft-in flex items-center gap-2 text-[10px] font-semibold tracking-[0.26em] text-gold uppercase">
               <Sparkles size={12} /> {slide.eyebrow}
             </p>
@@ -134,11 +134,15 @@ export function HeroSpotlight() {
             <div className="mt-4 flex items-center justify-between gap-3">
               <Link
                 href={slide.href}
-                className="inline-flex items-center gap-2 text-[11px] font-semibold tracking-[0.16em] text-ivory/85 uppercase transition hover:text-gold-soft"
+                className="press inline-flex items-center gap-2 rounded-full border border-gold/35 bg-ivory/[0.07] px-4 py-2 text-[10px] font-semibold tracking-[0.16em] text-ivory uppercase shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] backdrop-blur-xl hover:border-gold hover:bg-gold hover:text-espresso"
               >
                 {slide.cta} <ArrowUpRight size={13} />
               </Link>
-              <div className="flex items-center gap-1.5" role="tablist" aria-label="Hero highlights">
+              <div
+                className="flex items-center gap-1 rounded-full border border-ivory/12 bg-obsidian/45 px-2.5 py-2 backdrop-blur-xl"
+                role="tablist"
+                aria-label="Hero highlights"
+              >
                 {slides.map((s, i) => (
                   <button
                     key={s.eyebrow}
@@ -147,8 +151,8 @@ export function HeroSpotlight() {
                     aria-selected={i === active}
                     aria-label={`Show ${s.eyebrow}`}
                     onClick={() => go(i)}
-                    className={`h-1.5 transition-all duration-500 ${
-                      i === active ? "w-6 bg-gold" : "w-1.5 bg-ivory/35 hover:bg-ivory/70"
+                    className={`h-1.5 rounded-full transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] ${
+                      i === active ? "w-5 bg-gold" : "w-1.5 bg-ivory/35 hover:bg-ivory/70"
                     }`}
                   />
                 ))}
@@ -161,7 +165,7 @@ export function HeroSpotlight() {
           {!paused && (
             <div
               key={`progress-${active}`}
-              className="spotlight-progress absolute inset-x-0 bottom-0 h-[2px] origin-left bg-gold"
+              className="spotlight-progress absolute inset-x-0 bottom-0 h-[2px] origin-left bg-gradient-to-r from-gold to-gold-soft"
             />
           )}
         </div>

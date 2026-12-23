@@ -65,7 +65,7 @@ export default async function MenuItemPage({ params }: Props) {
         <div className="container-shell">
           <Link
             href="/menu"
-            className="inline-flex items-center gap-2 text-[12px] font-semibold tracking-[0.16em] text-gold-soft uppercase transition hover:text-ivory"
+            className="press inline-flex items-center gap-2 rounded-full border border-gold/25 bg-ivory/[0.05] px-4 py-2 text-[11px] font-semibold tracking-[0.16em] text-gold-soft uppercase shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-md hover:border-gold hover:text-ivory"
           >
             <ArrowLeft size={14} /> Back to menu
           </Link>
@@ -113,12 +113,12 @@ export default async function MenuItemPage({ params }: Props) {
                 {item.dietaryInformation.length > 0 && (
                   <div className="flex flex-wrap gap-2">
                     {item.dietaryInformation.includes("vegetarian") && (
-                      <span className="border border-pistachio/30 px-3 py-1.5 text-[11px] tracking-wide text-pistachio">
+                      <span className="rounded-full border border-pistachio/30 px-3 py-1.5 text-[11px] tracking-wide text-pistachio">
                         Vegetarian
                       </span>
                     )}
                     {item.dietaryInformation.includes("contains-nuts") && (
-                      <span className="border border-espresso/15 px-3 py-1.5 text-[11px] tracking-wide text-espresso/60">
+                      <span className="rounded-full border border-espresso/15 px-3 py-1.5 text-[11px] tracking-wide text-espresso/60">
                         Contains nuts
                       </span>
                     )}

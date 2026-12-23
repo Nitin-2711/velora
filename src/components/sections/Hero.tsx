@@ -4,6 +4,7 @@ import { siteConfig } from "@/config/site";
 import { Button } from "@/components/ui/Button";
 import { HeroBackdrop } from "@/components/motion/HeroBackdrop";
 import { HeroMotion } from "@/components/motion/HeroMotion";
+import { HeroIntro } from "@/components/sections/HeroIntro";
 import { HeroSpotlight } from "@/components/sections/HeroSpotlight";
 
 const enter = (ms: number) => ({ "--enter-delay": `${ms}ms` }) as CSSProperties;
@@ -11,6 +12,9 @@ const enter = (ms: number) => ({ "--enter-delay": `${ms}ms` }) as CSSProperties;
 export function Hero() {
   return (
     <section id="hero" className="relative flex min-h-[100svh] flex-col overflow-hidden bg-obsidian text-ivory">
+      {/* Opening title card — logo splits open to unveil the hero */}
+      <HeroIntro />
+
       <HeroMotion />
 
       {/* Auto-cycling, crossfading cinematic backdrop with scroll parallax */}
@@ -66,13 +70,17 @@ export function Hero() {
                 Bareilly&rsquo;s chocolate atelier
               </p>
 
-              <div className="overflow-hidden pb-2">
-                <p
-                  className="hero-mask font-display text-[clamp(2.9rem,8.5vw,8rem)] leading-[0.82] tracking-[-0.04em] text-ivory drop-shadow-[0_12px_40px_rgba(0,0,0,0.45)]"
-                  style={enter(200)}
-                >
-                  VELORA
-                </p>
+              <div className="overflow-hidden pb-3">
+                <div className="hero-mask" style={enter(140)}>
+                  <p className="sr-only">Velora</p>
+                  <span className="wordmark" aria-hidden="true">
+                    <span className="wordmark-base">VELORA</span>
+                    <span className="wordmark-cutout">
+                      <span className="wordmark-photo">VELORA</span>
+                    </span>
+                    <span className="wordmark-reveal-line" />
+                  </span>
+                </div>
               </div>
               <p
                 className="hero-rise mt-3 flex items-center gap-4 text-[10px] font-medium tracking-[0.34em] text-gold uppercase sm:mt-4 sm:text-xs sm:tracking-[0.42em]"
@@ -99,13 +107,19 @@ export function Hero() {
                 </h1>
               </div>
 
-              <p
-                className="hero-rise mt-4 max-w-xl text-sm leading-7 text-ivory/82 sm:mt-5 sm:text-base sm:leading-8 lg:text-lg"
-                style={enter(580)}
-              >
-                {siteConfig.subheadline} Chocolate cravings, sweet conversations, and
-                little moments worth celebrating.
-              </p>
+              <div className="hero-rise mt-5 flex max-w-2xl flex-col gap-5 sm:mt-6 sm:flex-row sm:items-end sm:gap-8" style={enter(580)}>
+                <p className="max-w-xl text-sm leading-7 text-ivory/82 sm:text-base sm:leading-8 lg:text-lg">
+                  {siteConfig.subheadline} Chocolate cravings, sweet conversations, and
+                  little moments worth celebrating.
+                </p>
+                <div className="hero-note hidden shrink-0 self-start sm:block sm:self-auto">
+                  <p className="text-[9px] font-semibold tracking-[0.28em] text-gold/80 uppercase">House note</p>
+                  <p className="mt-1.5 font-display text-[1.2rem] leading-none text-ivory/90 italic sm:mt-2 sm:text-[1.35rem]">
+                    A little rich.
+                    <span className="mt-1 block text-gold-soft">A little warm.</span>
+                  </p>
+                </div>
+              </div>
 
               <div
                 className="hero-rise mt-5 flex flex-wrap items-center gap-2 sm:mt-8 sm:gap-4"
@@ -148,10 +162,10 @@ export function Hero() {
 
       {/* Bottom atelier strip — content clears the fixed mobile quick-action bar */}
       <div
-        className="hero-fade relative z-10 mt-3 border-t border-gold/20 bg-obsidian/70 backdrop-blur-md sm:mt-4"
+        className="hero-fade relative z-10 mt-2 border-t border-gold/20 bg-obsidian/70 backdrop-blur-md sm:mt-4"
         style={enter(950)}
       >
-        <div className="container-shell grid grid-cols-2 gap-x-4 gap-y-2 pt-3 pb-[calc(0.875rem+72px)] sm:gap-6 sm:gap-y-3 sm:pt-4 sm:pb-[calc(1.25rem+72px)] md:pb-5">
+        <div className="container-shell grid grid-cols-2 gap-x-4 gap-y-1 pt-2.5 pb-[calc(1rem+156px)] sm:gap-6 sm:gap-y-3 sm:pt-4 sm:pb-5">
           {[
             { k: "Crafted with", v: "Rich chocolate", icon: Sparkles },
             { k: "Neighbourhood", v: "Model Town, Bareilly", icon: MapPin },
@@ -164,7 +178,7 @@ export function Hero() {
                 key={item.k}
                 className={`group flex flex-col gap-1 px-2 transition-colors duration-500 hover:bg-gold/[0.06] sm:px-5 ${i > 0 ? "sm:border-l sm:border-gold/20" : ""}`}
               >
-                <span className="flex items-center gap-2 text-[9px] font-semibold tracking-[0.22em] text-gold uppercase sm:tracking-[0.26em]">
+                <span className="flex items-center gap-2 text-[8px] font-semibold tracking-[0.18em] text-gold uppercase sm:text-[9px] sm:tracking-[0.26em]">
                   <Icon size={10} className="shrink-0 transition-transform duration-500 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                   {item.k}
                 </span>
@@ -174,12 +188,12 @@ export function Hero() {
                     target="_blank"
                     rel="noopener noreferrer"
                     data-track="order_online_click"
-                    className="inline-flex items-center gap-1 font-display text-base leading-tight text-ivory/90 transition group-hover:text-gold-soft sm:text-lg"
+                    className="inline-flex items-center gap-1 font-display text-[0.95rem] leading-tight text-ivory/90 transition group-hover:text-gold-soft sm:text-lg"
                   >
                     {item.v} <ArrowUpRight size={12} className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </a>
                 ) : (
-                  <span className="font-display text-base leading-tight text-ivory/90 transition group-hover:text-gold-soft sm:text-lg">{item.v}</span>
+                  <span className="font-display text-[0.95rem] leading-tight text-ivory/90 transition group-hover:text-gold-soft sm:text-lg">{item.v}</span>
                 )}
               </div>
             );

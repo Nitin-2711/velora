@@ -47,82 +47,92 @@ export function Header() {
     };
   }, [open]);
 
-  const solid = scrolled || !isHome || open;
+  const solid = scrolled || !isHome;
 
   return (
-    <header
-      className={cn(
-        "fixed inset-x-0 top-0 z-50 transition-all duration-500 ease-out",
-        solid
-          ? "border-b border-gold/20 bg-obsidian/92 shadow-[0_12px_40px_-28px_rgba(0,0,0,0.9)] backdrop-blur-xl"
-          : "border-b border-transparent bg-transparent"
-      )}
-    >
-      <nav className="container-shell flex h-20 items-center justify-between gap-4" aria-label="Primary">
-        <Link href="/" className="relative z-10 flex items-center gap-3" aria-label="Velora home">
-          <Image
-            src="/images/brand/logo.svg"
-            alt="Velora by The Mark Chocolataria"
-            width={320}
-            height={72}
-            priority
-            className="h-9 w-auto brightness-0 invert transition duration-500"
-          />
-        </Link>
-
-        <div className="hidden items-center gap-8 md:flex">
-          {links.map((link) => {
-            const active = pathname === link.href;
-            return (
-              <Link
-                key={link.href}
-                href={link.href}
-                className={cn(
-                  "group relative py-2 text-[13px] font-medium tracking-[0.14em] text-ivory/85 uppercase transition-colors hover:text-gold-soft",
-                  active && "text-gold-soft"
-                )}
-              >
-                {link.label}
-                <span
-                  className={cn(
-                    "absolute bottom-0 left-0 h-px bg-gold transition-all duration-500 ease-out",
-                    active ? "w-full" : "w-0 group-hover:w-full"
-                  )}
-                />
-              </Link>
-            );
-          })}
-          <a
-            href={siteConfig.ordering.swiggy}
-            data-track="order_online_click"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center border border-gold/60 bg-gold/10 px-5 py-2.5 text-[12px] font-semibold tracking-[0.16em] text-gold-soft uppercase transition-all duration-500 hover:border-gold hover:bg-gold hover:text-espresso"
-          >
-            Order Online
-          </a>
-        </div>
-
-        <button
-          type="button"
-          className="relative z-10 inline-flex h-11 w-11 items-center justify-center text-ivory transition hover:text-gold md:hidden"
-          aria-label={open ? "Close menu" : "Open menu"}
-          aria-expanded={open}
-          aria-controls="mobile-nav"
-          onClick={() => setOpen((v) => !v)}
+    <header className="fixed inset-x-0 top-0 z-50">
+      <div
+        className={cn(
+          "transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]",
+          solid && "px-3 pt-3 sm:px-5 sm:pt-4"
+        )}
+      >
+        <nav
+          className={cn(
+            "flex items-center justify-between gap-4 transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]",
+            solid
+              ? "glass-nav mx-auto h-16 w-full max-w-[1320px] rounded-full px-4 sm:px-6"
+              : "container-shell h-20"
+          )}
+          aria-label="Primary"
         >
-          {open ? <X size={22} /> : <Menu size={22} />}
-        </button>
-      </nav>
+          <Link
+            href="/"
+            className="press relative z-10 flex shrink-0 items-center"
+            aria-label="Velora home"
+          >
+            <Image
+              src="/images/brand/logo.svg"
+              alt="Velora by The Mark Chocolataria"
+              width={320}
+              height={72}
+              priority
+              className="h-8 w-auto brightness-0 invert sm:h-9"
+            />
+          </Link>
+
+          <div className="hidden items-center gap-1 md:flex">
+            {links.map((link) => {
+              const active = pathname === link.href;
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className={cn(
+                    "press relative rounded-full px-4 py-2.5 text-[12px] font-semibold tracking-[0.14em] uppercase",
+                    active
+                      ? "bg-ivory/[0.09] text-gold-soft shadow-[inset_0_1px_0_rgba(255,244,225,0.1)]"
+                      : "text-ivory/78 hover:bg-ivory/[0.06] hover:text-ivory"
+                  )}
+                >
+                  {link.label}
+                </Link>
+              );
+            })}
+            <a
+              href={siteConfig.ordering.swiggy}
+              data-track="order_online_click"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="press ml-2 inline-flex items-center rounded-full border border-gold/50 bg-gold/12 px-5 py-2.5 text-[11px] font-semibold tracking-[0.16em] text-gold-soft uppercase shadow-[inset_0_1px_0_rgba(255,255,255,0.14)] hover:border-gold hover:bg-gold hover:text-espresso"
+            >
+              Order Online
+            </a>
+          </div>
+
+          <button
+            type="button"
+            className="press relative z-10 inline-flex h-10 w-10 items-center justify-center rounded-full border border-gold/20 bg-ivory/[0.06] text-ivory shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-md md:hidden"
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+            aria-controls="mobile-nav"
+            onClick={() => setOpen((v) => !v)}
+          >
+            {open ? <X size={19} /> : <Menu size={19} />}
+          </button>
+        </nav>
+      </div>
 
       <div
         id="mobile-nav"
         className={cn(
-          "overflow-hidden border-t border-gold/15 bg-obsidian/98 transition-all duration-500 ease-out md:hidden",
-          open ? "max-h-[34rem] border-gold/20" : "max-h-0 border-transparent"
+          "glass-dark absolute inset-x-3 top-full z-40 mt-2 origin-top overflow-hidden rounded-[1.75rem] transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] md:hidden",
+          open
+            ? "pointer-events-auto max-h-[36rem] p-2.5 opacity-100"
+            : "pointer-events-none max-h-0 border-transparent p-0 opacity-0"
         )}
       >
-        <div className="container-shell flex flex-col gap-1 py-6">
+        <div className="flex flex-col gap-1">
           {links.map((link) => {
             const active = pathname === link.href;
             return (
@@ -131,11 +141,14 @@ export function Header() {
                 href={link.href}
                 onClick={() => setOpen(false)}
                 className={cn(
-                  "border-b border-gold/10 py-3.5 text-[13px] font-medium tracking-[0.16em] uppercase",
-                  active ? "text-gold-soft" : "text-ivory/85"
+                  "flex min-h-[48px] items-center justify-between rounded-2xl px-4 text-[13px] font-medium tracking-[0.14em] uppercase transition-colors",
+                  active
+                    ? "bg-gold/15 text-gold-soft shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]"
+                    : "text-ivory/82 hover:bg-ivory/[0.06] hover:text-ivory"
                 )}
               >
                 {link.label}
+                {active && <span className="h-1.5 w-1.5 rounded-full bg-gold" aria-hidden="true" />}
               </Link>
             );
           })}
@@ -144,7 +157,7 @@ export function Header() {
             data-track="order_online_click"
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-5 inline-flex items-center justify-center bg-gold px-5 py-3.5 text-[12px] font-semibold tracking-[0.16em] text-espresso uppercase"
+            className="press mt-2 inline-flex min-h-[48px] items-center justify-center rounded-full bg-gradient-to-r from-[#C4A064] via-[#DFC18C] to-[#B68B4C] px-5 text-[12px] font-semibold tracking-[0.16em] text-espresso uppercase shadow-[inset_0_1px_0_rgba(255,255,255,0.45),0_14px_30px_-16px_rgba(196,160,100,0.8)]"
           >
             Order Online
           </a>

@@ -23,9 +23,9 @@ export function Experience() {
           </Reveal>
           <Reveal
             delay={0.15}
-            className="absolute -bottom-9 right-2 w-[44%] border-[8px] border-soft-white shadow-[0_28px_70px_-28px_rgba(26,15,11,0.55)] sm:-bottom-11 sm:right-6 lg:-right-9 lg:w-[38%]"
+            className="absolute -bottom-9 right-2 w-[44%] overflow-hidden rounded-[1.75rem] border-[8px] border-soft-white shadow-[0_28px_70px_-28px_rgba(26,15,11,0.55)] sm:-bottom-11 sm:right-6 lg:-right-9 lg:w-[38%]"
           >
-            <div className="relative aspect-[4/5] overflow-hidden bg-[#2B1A13]">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-[1.15rem] bg-[#2B1A13]">
               <Image
                 src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?q=85&w=900&auto=format&fit=crop"
                 alt="Decadent chocolate brownie dessert"
@@ -34,7 +34,7 @@ export function Experience() {
                 className="object-cover"
               />
             </div>
-            <div className="absolute inset-0 border border-gold/35" />
+            <div className="pointer-events-none absolute inset-0 rounded-[1.6rem] border border-gold/35" />
           </Reveal>
         </div>
 

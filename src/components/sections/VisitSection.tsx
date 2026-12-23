@@ -92,7 +92,7 @@ export function VisitSection() {
           <Reveal className="lg:col-span-7" delay={0.1}>
             <div className="photo-frame relative h-full min-h-[420px] border border-gold/25 p-2">
               <MapEmbed />
-              <div className="pointer-events-none absolute inset-4 border border-gold/20" />
+              <div className="pointer-events-none absolute inset-4 rounded-[1.35rem] border border-gold/20" />
             </div>
           </Reveal>
         </div>

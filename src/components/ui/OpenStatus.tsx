@@ -54,13 +54,13 @@ export function OpenStatus() {
   }, []);
 
   return (
-    <div className="flex items-center gap-3" aria-live="polite">
+    <div className="inline-flex items-center gap-2 rounded-full border border-gold/20 bg-obsidian/35 px-3 py-1.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-md" aria-live="polite">
       <span
         className={`inline-block h-2 w-2 rounded-full ${
           status ? (status.open ? "bg-[#7FA35A]" : "bg-[#C47A5A]") : "bg-ivory/30"
         }`}
       />
-      <span className="text-sm tracking-wide text-ivory/80">
+      <span className="text-xs font-medium tracking-wide text-ivory/85">
         {status ? status.label : "Checking hours…"}
       </span>
       <span className="sr-only">Timezone: {siteConfig.timezone}</span>

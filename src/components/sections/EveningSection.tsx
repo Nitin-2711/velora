@@ -41,7 +41,7 @@ export function EveningSection() {
             </Reveal>
           </div>
 
-          <Reveal delay={0.15} className="border border-gold/35 bg-espresso/65 p-8 backdrop-blur-md sm:p-10">
+          <Reveal delay={0.15} className="glass-dark rounded-[2rem] p-8 sm:p-10">
             <div className="flex items-center gap-3">
               <span className="h-px w-8 bg-gold" />
               <p className="text-[11px] font-semibold tracking-[0.28em] text-gold uppercase">Visit Velora</p>

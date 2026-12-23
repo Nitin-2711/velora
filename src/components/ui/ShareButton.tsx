@@ -31,7 +31,7 @@ export function ShareButton({ title, path }: { title: string; path: string }) {
     <button
       type="button"
       onClick={share}
-      className="inline-flex min-h-[44px] items-center gap-2 border border-espresso/25 px-5 py-2.5 text-[11px] font-semibold tracking-[0.16em] text-espresso uppercase transition hover:border-espresso hover:bg-espresso hover:text-ivory"
+      className="press inline-flex min-h-[44px] items-center gap-2 rounded-full border border-espresso/15 bg-soft-white/70 px-5 py-2.5 text-[11px] font-semibold tracking-[0.16em] text-espresso uppercase shadow-[inset_0_1px_0_rgba(255,255,255,0.85)] backdrop-blur-md hover:border-espresso hover:bg-espresso hover:text-ivory"
       aria-label={`Share ${title}`}
     >
       {copied ? <Check size={14} /> : <Share2 size={14} />}

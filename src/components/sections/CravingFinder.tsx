@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { menuItems } from "@/data/menu";
-import { formatINR } from "@/lib/utils";
+import { cn, formatINR } from "@/lib/utils";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
 const cravings = [
@@ -37,7 +37,7 @@ export function CravingFinder() {
           light
         />
 
-        <div className="mx-auto mt-12 flex max-w-4xl flex-wrap justify-center gap-3">
+        <div className="ios-segment ios-segment-dark no-scrollbar mx-auto mt-12 flex w-full max-w-4xl justify-start sm:w-fit sm:justify-center">
           {cravings.map((c) => {
             const isActive = c.id === active;
             return (
@@ -46,12 +46,7 @@ export function CravingFinder() {
                 type="button"
                 onClick={() => setActive(c.id)}
                 aria-pressed={isActive}
-                className={[
-                  "min-h-[46px] border px-6 py-3 text-[11px] font-semibold tracking-[0.16em] uppercase transition-all duration-500",
-                  isActive
-                    ? "border-gold bg-gold text-espresso shadow-[0_14px_36px_-18px_rgba(196,160,100,0.9)]"
-                    : "border-gold/25 bg-ivory/[0.03] text-ivory/75 hover:border-gold/70 hover:text-ivory",
-                ].join(" ")}
+                className={cn("ios-seg", isActive && "is-active")}
               >
                 {c.label}
               </button>
@@ -70,9 +65,9 @@ export function CravingFinder() {
             >
               <Link
                 href={`/menu/${item.slug}`}
-                className="group block h-full border border-gold/20 bg-espresso/45 p-3 backdrop-blur-sm transition-all duration-500 hover:border-gold/60 hover:bg-espresso/70"
+                className="group block h-full rounded-[1.75rem] border border-gold/18 bg-espresso/45 p-2.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_24px_50px_-30px_rgba(0,0,0,0.8)] backdrop-blur-xl transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] hover:-translate-y-1 hover:border-gold/55 hover:bg-espresso/65"
               >
-                <div className="relative aspect-[4/5] overflow-hidden bg-[#2B1A13]">
+                <div className="relative aspect-[4/5] overflow-hidden rounded-[1.25rem] bg-[#2B1A13]">
                   <Image
                     src={item.image}
                     alt={item.imageAlt}
@@ -82,7 +77,7 @@ export function CravingFinder() {
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-espresso/50 via-transparent to-transparent" />
                 </div>
-                <div className="flex items-start justify-between gap-4 px-3 pt-5 pb-3">
+                <div className="flex items-start justify-between gap-4 px-3 pt-4 pb-2">
                   <div>
                     <p className="text-[10px] font-semibold tracking-[0.22em] text-gold uppercase">
                       {item.category.replace(/-/g, " ")}
@@ -93,9 +88,13 @@ export function CravingFinder() {
                   </div>
                   <div className="flex shrink-0 flex-col items-end gap-3">
                     {item.price && (
-                      <span className="font-display text-xl text-gold-soft">{formatINR(item.price)}</span>
+                      <span className="rounded-full border border-gold/20 bg-gold/10 px-3 py-1 font-display text-lg leading-none text-gold-soft">
+                        {formatINR(item.price)}
+                      </span>
                     )}
-                    <ArrowUpRight size={16} className="text-ivory/50 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-gold" />
+                    <span className="flex h-9 w-9 items-center justify-center rounded-full border border-gold/25 bg-ivory/[0.06] text-gold-soft shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] transition group-hover:bg-gold group-hover:text-espresso">
+                      <ArrowUpRight size={15} />
+                    </span>
                   </div>
                 </div>
               </Link>

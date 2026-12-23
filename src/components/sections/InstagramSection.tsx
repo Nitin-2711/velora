@@ -55,7 +55,7 @@ export function InstagramSection() {
               data-track="instagram_click"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 border border-gold/40 px-6 py-3.5 text-[12px] font-semibold tracking-[0.16em] text-gold-soft uppercase transition hover:border-gold hover:bg-gold hover:text-espresso"
+              className="press inline-flex items-center gap-2 rounded-full border border-gold/40 bg-gold/10 px-6 py-3.5 text-[12px] font-semibold tracking-[0.16em] text-gold-soft uppercase shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] hover:border-gold hover:bg-gold hover:text-espresso"
             >
               <InstagramIcon width={16} height={16} />
               {siteConfig.social.instagramHandle}
@@ -73,7 +73,7 @@ export function InstagramSection() {
                 href={siteConfig.social.instagram}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group relative block overflow-hidden border border-gold/20 bg-[#2B1A13]"
+                className="group relative block overflow-hidden rounded-[1.5rem] border border-gold/20 bg-[#2B1A13] shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_24px_50px_-30px_rgba(0,0,0,0.8)]"
                 aria-label={`View Velora on Instagram: ${img.alt}`}
               >
                 <div className={`relative ${img.aspect} ${img.span ? "sm:h-full" : ""}`}>
@@ -85,7 +85,7 @@ export function InstagramSection() {
                     className="object-cover transition duration-[900ms] ease-out group-hover:scale-[1.06]"
                   />
                   <div className="absolute inset-0 bg-espresso/10 transition duration-500 group-hover:bg-espresso/35" />
-                  <div className="absolute right-4 bottom-4 flex h-10 w-10 items-center justify-center border border-gold/50 bg-espresso/80 text-gold-soft opacity-0 transition duration-500 group-hover:opacity-100">
+                  <div className="absolute right-4 bottom-4 flex h-10 w-10 items-center justify-center rounded-full border border-gold/45 bg-espresso/65 text-gold-soft opacity-0 shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] backdrop-blur-xl transition duration-500 group-hover:opacity-100">
                     <ArrowUpRight size={16} />
                   </div>
                 </div>

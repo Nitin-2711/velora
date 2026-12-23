@@ -67,10 +67,10 @@ export default function ContactPage() {
               </div>
 
               <div className="mt-10 flex flex-wrap gap-3">
-                <a href={siteConfig.ordering.swiggy} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[48px] items-center justify-center border border-espresso bg-espresso px-6 py-3 text-[11px] font-semibold tracking-[0.16em] text-ivory uppercase transition hover:bg-cocoa">
+                <a href={siteConfig.ordering.swiggy} target="_blank" rel="noopener noreferrer" className="press inline-flex min-h-[48px] items-center justify-center rounded-full border border-espresso bg-espresso px-6 py-3 text-[11px] font-semibold tracking-[0.16em] text-ivory uppercase shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_16px_36px_-22px_rgba(26,15,11,0.7)] hover:bg-cocoa hover:border-gold">
                   Order on Swiggy
                 </a>
-                <a href={siteConfig.maps.reviews} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[48px] items-center justify-center border border-espresso/25 px-6 py-3 text-[11px] font-semibold tracking-[0.16em] text-espresso uppercase transition hover:border-espresso">
+                <a href={siteConfig.maps.reviews} target="_blank" rel="noopener noreferrer" className="press inline-flex min-h-[48px] items-center justify-center rounded-full border border-espresso/20 bg-soft-white/70 px-6 py-3 text-[11px] font-semibold tracking-[0.16em] text-espresso uppercase shadow-[inset_0_1px_0_rgba(255,255,255,0.85)] backdrop-blur-md hover:border-gold hover:bg-espresso hover:text-ivory">
                   Google Reviews
                 </a>
               </div>

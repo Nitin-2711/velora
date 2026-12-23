@@ -35,9 +35,9 @@ export function OpenStatusDark() {
     return () => clearInterval(id);
   }, []);
   return (
-    <div className="flex items-center gap-3" aria-live="polite">
+    <div className="inline-flex items-center gap-2 rounded-full border border-espresso/8 bg-soft-white/70 px-3 py-1.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.85)] backdrop-blur-md" aria-live="polite">
       <span className={`inline-block h-2 w-2 rounded-full ${status ? (status.open ? "bg-[#6E8A4A]" : "bg-[#C47A5A]") : "bg-espresso/20"}`} />
-      <span className="text-sm tracking-wide text-espresso/75">{status ? status.label : "Checking hours…"}</span>
+      <span className="text-xs font-medium tracking-wide text-espresso/75">{status ? status.label : "Checking hours…"}</span>
     </div>
   );
 }

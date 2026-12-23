@@ -40,7 +40,7 @@ export default function OffersPage() {
         ) : (
           <div className="mt-14 grid gap-6 md:grid-cols-2">
             {activeOffers.map((offer) => (
-              <div key={offer.title} className="border border-espresso/10 bg-soft-white p-8">
+              <div key={offer.title} className="lux-card p-8">
                 <h2 className="font-display text-3xl text-espresso">{offer.title}</h2>
                 <p className="mt-4 text-sm leading-7 text-espresso/70">{offer.description}</p>
                 <p className="mt-4 text-xs text-espresso/45">{offer.note}</p>

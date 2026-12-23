@@ -80,12 +80,14 @@ export default function ExperiencePage() {
               { title: "Sips worth slowing down for", text: "From cold coco to hot chocolate, our drinks are made to pair perfectly with a sweet pause.", image: "https://images.unsplash.com/photo-1542990253-0d0f5be5f0ed?q=80&w=900&auto=format&fit=crop", alt: "Hot chocolate drink" },
             ].map((card, i) => (
               <Reveal key={card.title} delay={i * 0.08}>
-                <div className="group">
+                <div className="group lux-card p-2.5">
                   <div className="relative aspect-[4/5] overflow-hidden bg-[#EAE1D2]">
                     <Image src={card.image} alt={card.alt} fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover transition duration-700 group-hover:scale-[1.03]" />
                   </div>
-                  <h3 className="mt-5 font-display text-2xl text-espresso">{card.title}</h3>
-                  <p className="mt-3 text-sm leading-7 text-espresso/68">{card.text}</p>
+                  <div className="px-3 pt-4 pb-2">
+                    <h3 className="font-display text-2xl text-espresso">{card.title}</h3>
+                    <p className="mt-2 text-sm leading-7 text-espresso/68">{card.text}</p>
+                  </div>
                 </div>
               </Reveal>
             ))}

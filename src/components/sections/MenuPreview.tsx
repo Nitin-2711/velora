@@ -32,7 +32,7 @@ export function MenuPreview() {
             <Link
               key={c.slug}
               href={`/menu?category=${c.slug}`}
-              className="min-h-[42px] border border-espresso/15 bg-soft-white/70 px-5 py-2 text-[11px] font-semibold tracking-[0.16em] text-espresso/75 uppercase transition hover:border-gold hover:bg-espresso hover:text-ivory"
+              className="press inline-flex min-h-[42px] items-center rounded-full border border-espresso/12 bg-soft-white/80 px-5 py-2 text-[11px] font-semibold tracking-[0.16em] text-espresso/75 uppercase shadow-[inset_0_1px_0_rgba(255,255,255,0.85)] backdrop-blur-md hover:border-gold hover:bg-espresso hover:text-ivory"
             >
               {c.label}
             </Link>

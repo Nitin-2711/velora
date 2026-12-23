@@ -7,13 +7,13 @@ type Size = "md" | "sm";
 
 const styles: Record<Variant, string> = {
   primary:
-    "bg-espresso text-ivory border-espresso hover:bg-cocoa hover:border-gold shadow-[0_16px_36px_-22px_rgba(26,15,11,0.7)]",
+    "bg-espresso text-ivory border-espresso hover:bg-cocoa hover:border-gold shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_16px_36px_-22px_rgba(26,15,11,0.7)]",
   secondary:
-    "bg-transparent text-espresso border-espresso/35 hover:border-gold hover:bg-espresso hover:text-ivory",
+    "bg-soft-white/70 text-espresso border-espresso/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.85)] backdrop-blur-md hover:border-gold hover:bg-espresso hover:text-ivory",
   gold:
-    "bg-gradient-to-r from-[#C4A064] via-[#DFC18C] to-[#B68B4C] text-espresso border-[#DFC18C] hover:brightness-110 shadow-[0_18px_40px_-20px_rgba(196,160,100,0.75)]",
+    "bg-gradient-to-r from-[#C4A064] via-[#DFC18C] to-[#B68B4C] text-espresso border-[#DFC18C] hover:brightness-110 shadow-[inset_0_1px_0_rgba(255,255,255,0.45),0_18px_40px_-20px_rgba(196,160,100,0.75)]",
   light:
-    "bg-transparent text-ivory border-ivory/45 hover:bg-ivory hover:text-espresso",
+    "bg-ivory/[0.04] text-ivory border-ivory/30 backdrop-blur-md hover:bg-ivory hover:text-espresso shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]",
   ghost:
     "bg-transparent text-espresso border-transparent hover:text-cocoa px-0",
 };
@@ -45,7 +45,7 @@ type ButtonAsButton = Common &
 export function Button(props: ButtonAsLink | ButtonAsButton) {
   const { variant = "primary", size = "md", className, children } = props;
   const base = cn(
-    "inline-flex items-center justify-center gap-2 border font-semibold tracking-[0.16em] uppercase transition-all duration-300 whitespace-nowrap",
+    "press inline-flex items-center justify-center gap-2 rounded-full border font-semibold tracking-[0.16em] uppercase whitespace-nowrap",
     styles[variant],
     variant !== "ghost" && sizes[size],
     className
